@@ -1,5 +1,7 @@
 # Gourd Runner · 黄胖快跑
 
+> **G10 · 奶龙 Vibe 编码局** — group project (Building Agentic AI Products with Vibe Coding)
+
 A short browser-based 3D endless runner built with **Three.js** (no framework, no build step).
 
 You play a round yellow mascot sprinting down a temple corridor. Switch lanes, jump the low
@@ -10,7 +12,10 @@ reach the glowing gate at **900 m** — or when your four hearts are gone.
 
 ## 0. Playable site (GitHub Pages)
 
-**Play now — no GitHub account needed:** https://espoirdre.github.io/gourd-runner/
+**Play now — no GitHub account needed:** https://gbu-gec019f.github.io/g10-p02-gourd-runner/
+
+**Source repository:** https://github.com/GBU-GEC019F/g10-p02-gourd-runner  
+**Mirror (old link):** https://espoirdre.github.io/gourd-runner/ — same build, same files.
 
 This is the single shared build for the whole team. It is published straight from `main` /
 repository root, so whatever is merged into `main` is what players get. Do not publish a fork.
@@ -25,7 +30,7 @@ repository root, so whatever is merged into `main` is what players get. Do not p
 
 **How the site is published:**
 
-1. Repository **Settings → Pages**.
+1. Repository **Settings → Pages** (on `GBU-GEC019F/g10-p02-gourd-runner`).
 2. Source: **Deploy from a branch**; branch **`main`**, folder **`/` (root)**.
 3. GitHub builds and deploys within a minute; the URL above is the result. Every push to `main`
    triggers a new deployment, visible under the **Actions** tab.
@@ -36,9 +41,9 @@ Pages only serves static files — there is no backend, and this game needs none
 
 ## 0.5 CI/CD exploration
 
-Deployment run: [pages build and deployment #1](https://github.com/Espoirdre/gourd-runner/actions/runs/44711908787)
+Deployment run: [pages build and deployment #1](https://github.com/Espoirdre/gourd-runner/actions/runs/44711908787) — the original run where this group explored the Pages pipeline; the release repository is [GBU-GEC019F/g10-p02-gourd-runner](https://github.com/GBU-GEC019F/g10-p02-gourd-runner).
 
-Deployment inspected: "pages build and deployment #1" of Espoirdre/gourd-runner on branch main, from commit aa89a56. The Summary showed trigger event "dynamic" and overall result Success; "dynamic" cannot be interpreted as "push" from the logs alone.
+Deployment inspected: "pages build and deployment #1" of the project repository on branch main, from commit aa89a56. The Summary showed trigger event "dynamic" and overall result Success; "dynamic" cannot be interpreted as "push" from the logs alone.
 
 The pipeline ran automatically: Checkout, Build with Jekyll (source ./, output ./_site), Upload artifact (github-pages, reported valid and successfully uploaded), then deployment via actions/deploy-pages@v5 reading that same artifact, creating a Pages deployment for the source commit and reporting success; report-build-status also succeeded. Steps outside automation include setting the Pages publish source, initiating the first run, and browser-based gameplay acceptance.
 
